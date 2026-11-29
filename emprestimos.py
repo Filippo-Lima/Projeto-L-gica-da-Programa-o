@@ -18,7 +18,7 @@ def emprestar_livro(livros, usuarios, emprestimos):
     codigo = input('Código do livro: ').strip()
     matricula = input('Matrícula do usuário: ').strip()
 
-    # Todas as verificações vêm ANTES de qualquer alteração
+    # Procura pelo livro
     pos_livro = buscar_livro(livros, codigo)
     if pos_livro == -1:
         print('Livro não encontrado.')
@@ -33,7 +33,7 @@ def emprestar_livro(livros, usuarios, emprestimos):
         print('Usuário não encontrado.')
         return False
 
-    # Tudo certo: agora sim altera os dados
+    # Altera os dados após a verificação
     emprestimo = [codigo, matricula, str(date.today()), '']
     emprestimos.append(emprestimo)
     livros[pos_livro][5] = 'emprestado'
