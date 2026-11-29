@@ -19,9 +19,6 @@ def relatorio_emprestados(livros, emprestimos, usuarios):
         if livro["status"] == "emprestado":
             encontrou = True # Apresenta os livros marccados como já emprestados
 
-            nome_usuario = "Usuário desconhecido"
-            data_emprestimo = "Data não encontrada" 
-
             for emprestimo in emprestimos: # Procura o empréstimo do livro
                 if (emprestimo["id_livro"] == livro["id"] and emprestimo["data_devolucao"] == ""):
                     data_emprestimo = emprestimo["data_emprestimo"] # Procura o usuário que está com o livro
